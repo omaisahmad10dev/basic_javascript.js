@@ -81,7 +81,7 @@ for (let i = 0; i < userID.length; i++) {
 console.log(uniqueIDs);
 
 
-let allProducts = ["Shoes", "Watch", "Shirt", "Perfume", "Bag", "Cap"];
+let allProducts = ["Shoes", "Watch", "Shirt", "Perfume", "Bag","Cap"];
 let soldOut = ["Watch", "Bag"];
 let availableProducts = [];
 
@@ -101,3 +101,51 @@ for (let i = 0; i < allProducts.length; i++) {
 }
 
 console.log(availableProducts);
+
+const cart = [
+  { name: "Mechanical Keyboard", price: 8500, inStock: true },
+  { name: "Mouse Pad", price: 1200, inStock: false },
+  { name: "USB-C Hub", price: 4500, inStock: true },
+  { name: "Webcam", price: 9500, inStock: true }
+];
+
+const hasOutOfStockItem = cart.some(item => !item.inStock);
+
+const availableItems = cart.filter(item => item.inStock);
+
+const discountedAvailableItems = availableItems.map(item => ({
+  ...item,
+  discountedPrice: item.price * 0.9
+}));
+
+const quickDiscounted = cart
+  .filter(item => item.inStock)
+  .map(item => ({
+    name: item.name,
+    originalPrice: item.price,
+    discountedPrice: item.price * 0.9
+  }));
+
+console.log("Has out of stock:", hasOutOfStockItem);
+console.log("Available items:", availableItems);
+console.log("Discounted available items:", discountedAvailableItems);
+console.log("Chained result:", quickDiscounted);
+
+
+let array= [24, 9, 85, 42, 17, 63];
+
+let max=0;
+let  min=array[0];
+
+for (let i = 0; i < array.length; i++) {
+    if(array[i]>max){
+        max=array[i];
+    }
+    if (array[i]<min) {
+        min=array[i];
+        
+    } 
+    
+}
+console.log(max)
+console.log(min)
